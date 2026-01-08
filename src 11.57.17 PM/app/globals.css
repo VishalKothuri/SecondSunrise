@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Plus Jakarta Sans', var(--font-geist-sans);
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+  :root {
+    --radius: 1.5rem;
+    --background: oklch(0.98 0.01 80); /* Warm cream */
+    --foreground: oklch(0.25 0.02 240); /* Deep slate */
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.25 0.02 240);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.25 0.02 240);
+    --primary: oklch(0.6 0.08 200); /* Low-saturation blue-green */
+    --primary-foreground: oklch(0.98 0.01 80);
+    --secondary: oklch(0.7 0.06 160); /* Soft sage green */
+    --secondary-foreground: oklch(0.25 0.02 240);
+    --muted: oklch(0.95 0.01 80);
+    --muted-foreground: oklch(0.45 0.02 240);
+    --accent: oklch(0.85 0.04 120); /* Earth tone sand */
+    --accent-foreground: oklch(0.25 0.02 240);
+    --destructive: oklch(0.6 0.1 30);
+    --border: oklch(0.9 0.02 80);
+    --input: oklch(0.9 0.02 80);
+    --ring: oklch(0.6 0.08 200);
+
+    /* Nature Gradients */
+    --sky-horizon: linear-gradient(to bottom, oklch(0.85 0.05 220), oklch(0.95 0.02 80));
+    --forest-canopy: linear-gradient(to bottom, oklch(0.7 0.05 150), oklch(0.85 0.03 160));
+    --water-reflection: linear-gradient(180deg, oklch(0.75 0.05 200) 0%, oklch(0.85 0.08 210) 100%);
+    
+    /* Animation Speeds */
+    --speed-slow: 0.8s;
+    --speed-medium: 0.5s;
+    --speed-fast: 0.3s;
+  }
+
+  /* Anxiety / Grounding Mode */
+  [data-mode="grounding"] {
+    --primary: oklch(0.55 0.07 210); /* Deeper blue */
+    --background: oklch(0.97 0.01 210); /* Very pale blue-tinted white */
+    --secondary: oklch(0.65 0.05 180);
+    --speed-slow: 1.2s;
+  }
+
+  /* Depression / Low-Energy Mode */
+  [data-mode="low-energy"] {
+    --primary: oklch(0.75 0.1 60); /* Gentle sunrise orange/gold */
+    --background: oklch(0.98 0.02 70); /* Warm morning light */
+    --secondary: oklch(0.8 0.08 90);
+    --speed-slow: 0.6s;
+  }
+
+  /* Trauma-Sensitive Mode */
+  [data-mode="trauma-sensitive"] {
+    --primary: oklch(0.6 0.06 150); /* Stable Forest Green */
+    --background: oklch(0.98 0.01 150); /* Pale moss */
+    --secondary: oklch(0.7 0.04 130);
+    --speed-slow: 1s;
+  }
+
+  .dark {
+    --background: oklch(0.18 0.02 240);
+    --foreground: oklch(0.95 0.01 80);
+    --card: oklch(0.22 0.02 240);
+    --card-foreground: oklch(0.95 0.01 80);
+    --popover: oklch(0.22 0.02 240);
+    --popover-foreground: oklch(0.95 0.01 80);
+    --primary: oklch(0.65 0.1 200);
+    --primary-foreground: oklch(0.18 0.02 240);
+    --secondary: oklch(0.6 0.08 160);
+    --secondary-foreground: oklch(0.18 0.02 240);
+    --muted: oklch(0.25 0.02 240);
+    --muted-foreground: oklch(0.7 0.01 80);
+    --accent: oklch(0.3 0.05 120);
+    --accent-foreground: oklch(0.95 0.01 80);
+    --border: oklch(0.3 0.02 80);
+    --input: oklch(0.3 0.02 80);
+    --ring: oklch(0.65 0.1 200);
+  }
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  .reduced-motion * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-primary/20 transition-colors duration-[1000ms];
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+.sunrise-gradient {
+  background: linear-gradient(135deg, oklch(0.85 0.12 45) 0%, oklch(0.75 0.15 30) 100%);
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+nextjs-portal {
+  display: none !important;
+}
+
+/* leaf animations */
+
+#leaves {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#leaves i {
+    position: absolute;
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(to bottom right, #309900, #005600);
+    transform: skew(20deg);
+    border-radius: 5% 40% 70%;
+    box-shadow: inset 0px 0px 1px #222;
+    border: 1px solid #333;
+    z-index: 1;
+    -webkit-animation: falling 5s 0s infinite;
+    animation: falling 5s 0s infinite;
+}
+
+#leaves i:nth-of-type(2n) { 
+  -webkit-animation: falling2 5s 0s infinite; 
+  animation: falling2 5s 0s infinite;
+}
+#leaves i:nth-of-type(3n) { 
+  -webkit-animation: falling3 5s 0s infinite; 
+  animation: falling3 5s 0s infinite;
+}
+
+#leaves i:before {
+  position: absolute;
+  content: '';
+  top: 117px;
+  right: 9px;
+  height: 27px;
+  width: 32px;
+  transform: rotate(49deg);
+  border-radius: 0% 15% 15% 0%;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  border-left: 0px solid #222;
+  border-right: 1px solid #222;
+  background: linear-gradient(to right, rgba(0,100,0,1), #005600);
+  z-index: 1;
+}
+
+#leaves i:after {
+  content: '';
+  height: 125px;
+  width: 10px;
+  background: linear-gradient(to right, rgba(0,0,0,.15), rgba(0,0,0,0));
+  display: block;
+  transform: rotate(125deg);
+  position: absolute;
+  left: 85px;
+  border-radius:50%;
+}
+
+
+#leaves i:nth-of-type(n)    { height:23px; width:30px; }
+#leaves i:nth-of-type(n):before { width:7px; height:5px; top:17px; right:1px; }
+#leaves i:nth-of-type(n):after { width:2px; height:17px; left: 12px; top:0px; }
+
+#leaves i:nth-of-type(2n+1)    { height:11px; width:16px; }
+#leaves i:nth-of-type(2n+1):before { width:4px; height:3px; top:7px; right:0px; }
+#leaves i:nth-of-type(2n+1):after { width:2px; height:6px; left: 5px; top:1px; }
+
+#leaves i:nth-of-type(3n+2)  { height:17px; width:23px; }
+#leaves i:nth-of-type(3n+2):before  { height:4px; width:4px; top:12px; right:1px; }
+#leaves i:nth-of-type(3n+2):after  { height:10px; width:2px; top:1px; left:8px; }
+
+#leaves i:nth-of-type(n)   { -webkit-animation-delay: 1.9s; animation-delay: 1.9s; }
+#leaves i:nth-of-type(2n)  { -webkit-animation-delay: 3.9s; animation-delay: 3.9s; }
+#leaves i:nth-of-type(3n)  { -webkit-animation-delay: 2.3s; animation-delay: 2.3s; }
+#leaves i:nth-of-type(4n)  { -webkit-animation-delay: 4.4s; animation-delay: 4.4s; }
+#leaves i:nth-of-type(5n)  { -webkit-animation-delay: 5s; animation-delay: 5s; }
+#leaves i:nth-of-type(6n)  { -webkit-animation-delay: 3.5s; animation-delay: 3.5s; }
+#leaves i:nth-of-type(7n)  { -webkit-animation-delay: 2.8s; animation-delay: 2.8s; }
+#leaves i:nth-of-type(8n)  { -webkit-animation-delay: 1.5s; animation-delay: 1.5s; }
+#leaves i:nth-of-type(9n)  { -webkit-animation-delay: 3.3s; animation-delay: 3.3s; }
+#leaves i:nth-of-type(10n) { -webkit-animation-delay: 2.5s; animation-delay: 2.5s; }
+#leaves i:nth-of-type(11n) { -webkit-animation-delay: 1.2s; animation-delay: 1.2s; }
+#leaves i:nth-of-type(12n) { -webkit-animation-delay: 4.1s; animation-delay: 4.1s; }
+#leaves i:nth-of-type(13n) { -webkit-animation-delay: 1s; animation-delay: 1s; }
+#leaves i:nth-of-type(14n) { -webkit-animation-delay: 4.7s; animation-delay: 4.7s; }
+#leaves i:nth-of-type(15n) { -webkit-animation-delay: 3s; animation-delay: 3s; }
+
+#leaves i:nth-of-type(n)    { background: linear-gradient(to bottom right, #309900, #005600); }
+#leaves i:nth-of-type(2n+2)  { background: linear-gradient(to bottom right, #5e9900, #2b5600); }
+#leaves i:nth-of-type(4n+1)  { background: linear-gradient(to bottom right, #990, #564500); }
+
+#leaves i:nth-of-type(n)    { opacity: .7;}
+#leaves i:nth-of-type(3n+1)  { opacity: .5;}
+#leaves i:nth-of-type(3n+2)  { opacity: .3;}
+
+#leaves i:nth-of-type(n)    {transform: rotate(180deg);}
+
+#leaves i:nth-of-type(n) { 
+  -webkit-animation-timing-function:ease-in-out;
+  animation-timing-function:ease-in-out;
+}
+
+@-webkit-keyframes falling {
+    0% {
+        -webkit-transform: translate3d(300px, -50px, 0) rotate(0deg);
+    }
+    100% {
+        -webkit-transform: translate3d(-350px, 100vh, 0) rotate(90deg);
+        opacity: 0;
+    }
+}
+
+@keyframes falling {
+    0% {
+        transform: translate3d(300px, -50px, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(-350px, 100vh, 0) rotate(90deg);
+        opacity: 0;
+    }
+}
+
+@-webkit-keyframes falling3 {
+     0% {
+        -webkit-transform: translate3d(0, -50px, 0) rotate(-20deg);
+    }
+    100% {
+        -webkit-transform: translate3d(-230px, 100vh, 0) rotate(-70deg);
+        opacity: 0;
+    }
+}
+
+@keyframes falling3 {
+     0% {
+        transform: translate3d(0, -50px, 0) rotate(-20deg);
+    }
+    100% {
+        transform: translate3d(-230px, 100vh, 0) rotate(-70deg);
+        opacity: 0;
+    }
+}
+
+@-webkit-keyframes falling2 {
+     0% {
+        -webkit-transform: translate3d(0, -50px, 0) rotate(90deg);
+    }
+    100% {
+        -webkit-transform: translate3d(-400px, 100vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+@keyframes falling2 {
+     0% {
+        transform: translate3d(0, -50px, 0) rotate(90deg);
+    }
+    100% {
+        transform: translate3d(-400px, 100vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+}
