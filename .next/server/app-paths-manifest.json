@@ -1,0 +1,14 @@
+{
+  "/auth/callback/route": "app/auth/callback/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/auth/page": "app/auth/page.js",
+  "/community/page": "app/community/page.js",
+  "/resources/page": "app/resources/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/terms/page": "app/terms/page.js",
+  "/scheduler/page": "app/scheduler/page.js",
+  "/page": "app/page.js",
+  "/blog/page": "app/blog/page.js"
+}

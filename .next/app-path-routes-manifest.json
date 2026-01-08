@@ -1,0 +1,14 @@
+{
+  "/auth/callback/route": "/auth/callback",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/auth/page": "/auth",
+  "/community/page": "/community",
+  "/resources/page": "/resources",
+  "/contact/page": "/contact",
+  "/privacy/page": "/privacy",
+  "/terms/page": "/terms",
+  "/scheduler/page": "/scheduler",
+  "/page": "/",
+  "/blog/page": "/blog"
+}
